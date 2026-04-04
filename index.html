@@ -1,6 +1,39 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  npm install @supabase/supabase-js
+  import { createClient } from '@supabase/supabase-js'
+
+const supabaseUrl = 'https://TU_PROJECT_URL.supabase.co'
+const supabaseAnonKey = 'TU_ANON_KEY'
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+  import { supabase } from './supabaseClient'
+
+const signUp = async (email, password) => {
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+  })
+
+  if (error) {
+    console.error('Error:', error.message)
+  } else {
+    console.log('Usuario registrado:', data)
+  }
+}
+  const signIn = async (email, password) => {
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  })
+
+  if (error) {
+    console.error('Error:', error.message)
+  } else {
+    console.log('Sesión iniciada:', data)
+  }
+}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InspectPro</title>
